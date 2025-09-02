@@ -1,0 +1,8 @@
+ #payment-service.yml in Config Server
+server:
+  port: 8083  # Payment service port (different from product-service)
+
+
+spring:
+  application:
+    name: payment-service  # Service name for Eureka

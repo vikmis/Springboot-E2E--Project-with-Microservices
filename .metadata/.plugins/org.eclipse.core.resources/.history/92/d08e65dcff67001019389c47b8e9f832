@@ -1,0 +1,20 @@
+package com.microservices.productservice.model_dao;
+
+import java.util.List;
+
+import lombok.Data;
+
+@Data
+public class ProductResponse {
+	
+	 private Long productId;  // ✅ include only if you want user to see this
+	    private String productName;
+	    private double price;
+	    private long quantity;
+	    private String description;
+
+	    private ManufacturerDTO manufacturer;
+	    private List<String> tags;
+	    private List<SpecificationDTO> specifications;
+
+}

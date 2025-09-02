@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;SpringBootE2EProject&apos; to &apos;product-service&apos;" description="Rename resource &apos;SpringBootE2EProject&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/SpringBootE2EProject" name="product-service" stamp="1753358674965" updateReferences="true"/>
+</session>

@@ -1,0 +1,5 @@
+package com.microservices.productservice.model_dao;
+
+public class SpecificationDTO {
+
+}

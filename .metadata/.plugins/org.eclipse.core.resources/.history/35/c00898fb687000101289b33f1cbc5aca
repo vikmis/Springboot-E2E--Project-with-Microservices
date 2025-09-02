@@ -1,0 +1,28 @@
+package com.microservices.paymentservice.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Payment {
+
+	
+	
+	 @Id
+	    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    private Long paymentId;
+	    
+	    private String orderId;
+	    private Instant paymentDate;
+	    private String referenceNumber;
+	    private double amount;
+	    
+	    @Enumerated(EnumType.STRING)
+	    private PaymentMode paymentMode;
+	    
+	    private String paymentStatus;
+}

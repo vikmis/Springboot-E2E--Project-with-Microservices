@@ -1,0 +1,5 @@
+package com.microservices.orderservice.model_dto;
+
+public class OrderResponse {
+
+}

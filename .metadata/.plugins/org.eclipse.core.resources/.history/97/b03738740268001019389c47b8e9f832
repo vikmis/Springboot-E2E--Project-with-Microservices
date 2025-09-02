@@ -1,0 +1,10 @@
+package com.microservices.productservice.model_dao;
+
+import lombok.Data;
+
+@Data
+public class ManufacturerDTO {
+	 private String name;
+	    private String country;
+
+}

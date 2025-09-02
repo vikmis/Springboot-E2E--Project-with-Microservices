@@ -1,0 +1,41 @@
+package com.microservices.orderservice.external.decoder;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.microservices.orderservice.exception.GlobalExceptionHandler;
+import com.microservices.orderservice.exception.OrderServiceException;
+import com.microservices.orderservice.model_dto.ErrorResponse;
+
+import feign.Response;
+import feign.codec.ErrorDecoder;
+import lombok.extern.slf4j.Slf4j;
+
+import java.io.IOException;
+import java.io.InputStream;
+
+@Slf4j
+public class CustomErrorDecoder implements ErrorDecoder {
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Override
+    public Exception decode(String methodKey, Response response) {
+        log.error("Feign error occurred when calling: {}", response.request().url());
+        log.error("Feign method key: {}", methodKey);
+        log.error("HTTP status: {}", response.status());
+
+        try (InputStream bodyIs = response.body().asInputStream()) {
+            ErrorResponse errorResponse = objectMapper.readValue(bodyIs, ErrorResponse.class);
+
+            return new OrderServiceException(
+                errorResponse.getMessage(),
+                errorResponse.getErrorCode()
+            );
+        } catch (IOException e) {
+            log.error("Error decoding error response: {}", e.getMessage());
+            return new OrderServiceException(
+                "Failed to process error response",
+                "DECODING_FAILURE"
+            );
+        }
+    }
+}

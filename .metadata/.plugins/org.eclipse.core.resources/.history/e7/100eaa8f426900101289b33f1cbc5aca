@@ -1,0 +1,14 @@
+package com.microservices.productservice.model_dto;
+
+import lombok.*;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+
+public class ReduceQuantityRequest {
+	
+    private Long productId;
+    private int quantity;
+}

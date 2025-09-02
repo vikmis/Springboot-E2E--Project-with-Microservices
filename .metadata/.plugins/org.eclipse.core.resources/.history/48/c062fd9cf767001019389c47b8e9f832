@@ -1,0 +1,5 @@
+package com.microservices.productservice.entity;
+
+public class Specification {
+
+}

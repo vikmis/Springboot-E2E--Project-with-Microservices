@@ -1,0 +1,34 @@
+package com.microservices.productservice.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.microservices.productservice.entity.Product;
+import com.microservices.productservice.model_dao.ProductRequest;
+import com.microservices.productservice.model_dao.ProductResponse;
+import com.microservices.productservice.repo.ProductRepository;
+
+@Service
+public class ProductServiceImpl implements ProductService {
+
+	@Autowired
+	private ProductRepository productRepository;
+	
+	
+	@Override
+	public ProductResponse addProduct(ProductRequest productRequest) {
+		 // Convert DTO → Entity using Builder
+		
+		Product.builder()
+		.productName(productRequest.getProductName())
+		.price(productRequest.getPrice())
+        .quantity(productRequest.getQuantity())
+        .description(productRequest.getDescription())
+        .manufacturer(productRequest.getManufacturerDto())
+        .tags(productRequest.getTags())
+        .specifications(productRequest.getSpecificationsDto())
+        .build();
+		return null;
+	}
+
+}

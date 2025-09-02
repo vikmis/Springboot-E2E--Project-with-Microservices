@@ -1,0 +1,11 @@
+package com.microservices.productservice.model_dao;
+
+import lombok.Data;
+
+@Data
+public class SpecificationDTO {
+	
+	private String key;
+    private String value;
+
+}

@@ -1,0 +1,10 @@
+package com.microservices.productservice.service;
+
+import com.microservices.productservice.model_dao.ProductRequest;
+import com.microservices.productservice.model_dao.ProductResponse;
+
+public interface ProductService {
+
+	ProductResponse addProduct(ProductRequest productRequest);
+
+}

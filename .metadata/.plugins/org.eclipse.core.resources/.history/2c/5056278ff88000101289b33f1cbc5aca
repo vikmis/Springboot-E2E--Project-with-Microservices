@@ -1,0 +1,31 @@
+package com.microservices.paymentservice.entity;
+
+import java.time.Instant;
+
+import com.microservices.paymentservice.enums.PaymentMode;
+
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+
+
+
+public class Payment {	
+	
+		@Id
+	    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	    private Long paymentId;
+	    
+	    private String orderId;
+	    private Instant paymentDate;
+	    private String referenceNumber;
+	    private double amount;
+	    
+	    @Enumerated(EnumType.STRING)
+	    private PaymentMode paymentMode;
+	    
+	    private String paymentStatus;
+}

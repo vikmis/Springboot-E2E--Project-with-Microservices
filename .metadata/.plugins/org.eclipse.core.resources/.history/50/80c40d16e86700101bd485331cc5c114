@@ -1,0 +1,13 @@
+package com.E2ESpringbootProject;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SpringBootE2EProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBootE2EProjectApplication.class, args);
+	}
+
+}

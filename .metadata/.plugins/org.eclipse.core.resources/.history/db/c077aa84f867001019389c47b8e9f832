@@ -1,0 +1,13 @@
+package com.microservices.productservice.entity;
+
+import jakarta.persistence.Entity;
+import lombok.Data;
+
+@Entity
+@Data
+public class Manufacturer {
+	
+	private String name;
+	private String country;
+
+}

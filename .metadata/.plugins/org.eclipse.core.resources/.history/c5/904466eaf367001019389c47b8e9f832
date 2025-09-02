@@ -1,0 +1,5 @@
+package com.microservices.productservice.repo;
+
+public interface ProductRepository {
+
+}

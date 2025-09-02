@@ -1,0 +1,5 @@
+package com.microservices.orderservice.external.client;
+
+public interface PaymentServiceClient {
+
+}

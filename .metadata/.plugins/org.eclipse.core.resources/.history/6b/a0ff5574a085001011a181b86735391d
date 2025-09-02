@@ -1,0 +1,5 @@
+package com.microservices.orderservice.external.payment;
+
+public class PaymentResponse {
+
+}
